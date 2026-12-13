@@ -19,10 +19,13 @@ async def test_chat_api_and_web_page():
     ) as client:
         health = await client.get("/health")
         page = await client.get("/")
+        favicon = await client.get("/favicon.svg")
         chat = await client.post("/api/chat", json={"message": "Hello"})
 
     assert health.json() == {"status": "ok", "provider": "ollama"}
-    assert "Djarvis" in page.text
+    assert "DJARVIS CORE" in page.text
+    assert favicon.status_code == 200
+    assert "<svg" in favicon.text
     assert chat.json() == {"reply": "Echo: Hello"}
 
 

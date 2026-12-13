@@ -1,34 +1,93 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Djarvis is a local-first AI assistant with a browser chat and terminal interface.">
-    <meta name="theme-color" content="#111827">
-    <title>Djarvis — Local AI Assistant</title>
+    <meta name="description" content="Djarvis — локальный AI-ассистент с веб-чатом, терминалом и поддержкой Ollama.">
+    <meta name="theme-color" content="#070b14">
+    <title>Djarvis — персональный AI-ассистент</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <main class="shell">
       <header class="topbar">
-        <a class="brand" href="/" aria-label="Djarvis home"><span class="brand-mark">D</span> Djarvis</a>
-        <span class="privacy">Local-first · no account required</span>
+        <a class="brand" href="/" aria-label="Djarvis — главная">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>DJARVIS<span class="brand-subtitle">PERSONAL INTELLIGENCE</span></span>
+        </a>
+        <div class="topbar-status"><span class="status-dot"></span> СИСТЕМА АКТИВНА</div>
       </header>
-      <section class="chat-panel" aria-label="AI chat">
-        <div class="intro">
-          <p class="eyebrow">YOUR PERSONAL ASSISTANT</p>
-          <h1>What can I help you with?</h1>
-          <p>Ask in your language. Your chat stays in this browser session.</p>
-        </div>
-        <div id="messages" class="messages" aria-live="polite"></div>
-        <form id="chat-form" class="composer">
-          <label class="sr-only" for="message">Message for Djarvis</label>
-          <textarea id="message" name="message" rows="1" maxlength="8000" placeholder="Write a message..." required></textarea>
-          <button id="send" type="submit" aria-label="Send message">Send <span aria-hidden="true">↗</span></button>
-        </form>
-        <p class="hint">Djarvis can make mistakes. Verify important information.</p>
-      </section>
-      <footer>Powered by your configured AI provider. <a href="/docs">API docs</a></footer>
+
+      <div class="workspace">
+        <aside class="core-panel" aria-label="Состояние Djarvis">
+          <div class="core-heading">
+            <p class="eyebrow">PERSONAL AI SYSTEM</p>
+            <h1>Всегда на связи.</h1>
+            <p class="core-description">Твой помощник. Твои правила. Твои данные.</p>
+          </div>
+
+          <div class="reactor-wrap">
+            <div class="reactor" id="reactor" role="img" aria-label="Пульсирующее синее энергетическое ядро">
+              <span class="reactor-orbit orbit-outer"></span>
+              <span class="reactor-orbit orbit-middle"></span>
+              <span class="reactor-orbit orbit-inner"></span>
+              <span class="reactor-spoke spoke-one"></span>
+              <span class="reactor-spoke spoke-two"></span>
+              <span class="reactor-spoke spoke-three"></span>
+              <span class="reactor-spoke spoke-four"></span>
+              <span class="reactor-node node-one"></span>
+              <span class="reactor-node node-two"></span>
+              <span class="reactor-node node-three"></span>
+              <span class="reactor-node node-four"></span>
+              <span class="reactor-core"><span></span></span>
+            </div>
+            <span class="core-caption">DJARVIS CORE <span>01</span></span>
+          </div>
+
+          <div class="system-card">
+            <div class="system-card-icon" aria-hidden="true">✳</div>
+            <div class="system-card-copy">
+              <span class="system-label">РЕЖИМ РАБОТЫ</span>
+              <strong id="core-state">Готов к работе</strong>
+            </div>
+            <span class="system-live" aria-label="Онлайн"></span>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> <span id="privacy-label">Проверяю подключение…</span></p>
+        </aside>
+
+        <section class="chat-panel" aria-label="Чат с AI-ассистентом">
+          <div class="chat-heading">
+            <div>
+              <p class="eyebrow">ЛИЧНЫЙ КАНАЛ</p>
+              <h2>Чем помочь?</h2>
+            </div>
+            <button id="clear-chat" class="clear-button" type="button" aria-label="Очистить диалог" title="Очистить диалог">↺</button>
+          </div>
+
+          <div id="messages" class="messages" aria-live="polite">
+            <div class="welcome-card" id="welcome-card">
+              <span class="welcome-mark" aria-hidden="true">✳</span>
+              <p>Привет, я Djarvis.</p>
+              <span>С чего начнём?</span>
+            </div>
+          </div>
+
+          <div class="suggestions" id="suggestions" aria-label="Примеры запросов">
+            <button class="suggestion" type="button" data-prompt="Помоги составить план на день">✦ <span>План на день</span></button>
+            <button class="suggestion" type="button" data-prompt="Объясни простыми словами, как работает искусственный интеллект">⌘ <span>Объяснить тему</span></button>
+            <button class="suggestion" type="button" data-prompt="Предложи идеи для моего проекта">↗ <span>Идеи для проекта</span></button>
+          </div>
+
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="message">Сообщение для Djarvis</label>
+            <textarea id="message" name="message" rows="1" maxlength="8000" placeholder="Напиши сообщение..." required></textarea>
+            <button id="send" type="submit" aria-label="Отправить сообщение"><span>Отправить</span><span class="send-icon" aria-hidden="true">↑</span></button>
+          </form>
+          <p class="hint">Djarvis может ошибаться. Проверяй важную информацию.</p>
+        </section>
+      </div>
+      <footer><span>DJARVIS PERSONAL AI</span><span>Разговор остаётся в этой сессии · <a href="/docs">API</a></span></footer>
     </main>
     <script type="module" src="/app.js"></script>
   </body>
