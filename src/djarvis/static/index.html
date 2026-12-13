@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Djarvis is a local-first AI assistant with a browser chat and terminal interface.">
+    <meta name="theme-color" content="#111827">
+    <title>Djarvis — Local AI Assistant</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Djarvis home"><span class="brand-mark">D</span> Djarvis</a>
+        <span class="privacy">Local-first · no account required</span>
+      </header>
+      <section class="chat-panel" aria-label="AI chat">
+        <div class="intro">
+          <p class="eyebrow">YOUR PERSONAL ASSISTANT</p>
+          <h1>What can I help you with?</h1>
+          <p>Ask in your language. Your chat stays in this browser session.</p>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="message">Message for Djarvis</label>
+          <textarea id="message" name="message" rows="1" maxlength="8000" placeholder="Write a message..." required></textarea>
+          <button id="send" type="submit" aria-label="Send message">Send <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="hint">Djarvis can make mistakes. Verify important information.</p>
+      </section>
+      <footer>Powered by your configured AI provider. <a href="/docs">API docs</a></footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
