@@ -7,6 +7,7 @@ Djarvis is a Python AI assistant with both a terminal CLI and a browser chat, ba
 ## Features
 
 - Ask questions from an interactive terminal or the local web interface.
+- Use a responsive, Russian-language web dashboard with an animated blue assistant core and starter prompts.
 - Use a local Ollama model without a paid API key, or configure a hosted OpenAI-compatible provider.
 - Keep chat history in the current browser session; Djarvis does not save conversations on its server.
 - Run provider and API tests without downloading a model or making external requests.
@@ -105,6 +106,6 @@ The tests use mocked provider responses; they do not need an API key, Ollama, or
 
 ## Русский
 
-Djarvis — локальный AI-ассистент на Python с интерфейсом командной строки и веб-чатом. По умолчанию используется Ollama: модель скачивается один раз и работает на вашем компьютере, поэтому платный API-ключ не нужен. Также можно выбрать облачный OpenAI-совместимый API.
+Djarvis — локальный AI-ассистент на Python с интерфейсом командной строки и адаптивным веб-чатом в стиле sci-fi панели с абстрактным синим ядром. По умолчанию используется Ollama: модель скачивается один раз и работает на вашем компьютере, поэтому платный API-ключ не нужен. Также можно выбрать облачный OpenAI-совместимый API.
 
 Для локального запуска установите Python 3.11+, Ollama и модель `qwen2.5:3b`, затем выполните команды установки выше. `djarvis` запускает диалог в терминале, `djarvis-web` — чат на <http://127.0.0.1:8000>. История не сохраняется сервером. Не открывайте веб-интерфейс в интернет без аутентификации.
