@@ -1,5 +1,8 @@
 # Djarvis — Local-First AI Assistant
 
+[![CI](https://github.com/Svyatoslav-33/Djarvis-rep2-py/actions/workflows/ci.yml/badge.svg)](https://github.com/Svyatoslav-33/Djarvis-rep2-py/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+
 Djarvis is a Python AI assistant with both a terminal CLI and a browser chat, backed by one FastAPI application. It runs locally with [Ollama](https://ollama.com/) by default and can also connect to an OpenAI-compatible API.
 
 **Keywords:** local AI assistant, Python chatbot, Ollama, OpenAI-compatible API, FastAPI chat, command-line assistant, private AI.
