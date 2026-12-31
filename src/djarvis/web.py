@@ -4,6 +4,7 @@ from typing import Literal
 import uvicorn
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from djarvis.assistant import Assistant, create_assistant
@@ -35,6 +36,18 @@ def create_app(
         title="Djarvis AI Assistant",
         description="Local-first AI chat with a CLI, web interface, and configurable providers.",
         version="0.1.0",
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[
+            "http://127.0.0.1:5173",
+            "http://localhost:5173",
+            "https://svyatoslav-33.github.io",
+        ],
+        allow_origin_regex=r"https://[a-zA-Z0-9-]+\.github\.io",
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type"],
     )
     app.state.assistant = assistant
 
