@@ -30,6 +30,25 @@ async def test_chat_api_and_web_page():
 
 
 @pytest.mark.asyncio
+async def test_dashboard_can_call_chat_api():
+    app = create_app(Settings())
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app),
+        base_url="http://test",
+    ) as client:
+        response = await client.options(
+            "/api/chat",
+            headers={
+                "Origin": "https://svyatoslav-33.github.io",
+                "Access-Control-Request-Method": "POST",
+            },
+        )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://svyatoslav-33.github.io"
+
+
+@pytest.mark.asyncio
 async def test_chat_api_reports_provider_errors():
     class BrokenProvider:
         async def complete(self, messages):
